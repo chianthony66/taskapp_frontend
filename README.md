@@ -2,11 +2,11 @@
 
 A modern Kanban-style task management frontend built with React, TypeScript, Vite, and Tailwind CSS.
 
-This application is designed to work with a JWT-secured backend API and demonstrates real-world frontend patterns used in production DevOps-enabled systems, including authentication, protected routing, API abstraction, and environment-based configuration.
+This project pairs with a JWT-secured backend API and reflects the kind of frontend patterns you'd expect in a real production system — authentication, protected routing, a clean API abstraction layer, and environment-based configuration.
 
 ## Table of Contents
-
 - [Overview](#overview)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [High-Level Architecture](#high-level-architecture)
@@ -21,50 +21,62 @@ This application is designed to work with a JWT-secured backend API and demonstr
 - [Linting & Type Safety](#linting--type-safety)
 - [Assumptions](#assumptions)
 - [Future Improvements](#future-improvements)
+- [Deployment & Infrastructure](#deployment--infrastructure)
+- [Networking & SSL Status](#networking--ssl-status)
 
 ## Overview
-
-Team Task Manager (TeamFlow) is a single-page application (SPA) that allows authenticated users to:
+Team Task Manager (TeamFlow) is a single-page application (SPA) that lets authenticated users:
 
 - Register and log in securely
-- View tasks in a Kanban board
+- View tasks on a Kanban board
 - Create, update, delete, and move tasks across statuses
 - Persist login sessions across page reloads
 - Interact with a backend REST API using JWT authentication
 
-The project is intentionally structured to resemble real production applications, not demos or tutorials.
+The project is built to resemble a real production application rather than a tutorial demo.
+
+## Screenshots
+
+**Login Page**
+Secure login screen where users authenticate before accessing the dashboard.
+
+![Login Page](screenshots/login.png)
+
+**Kanban Dashboard**
+Main task board showing tasks grouped into To Do, In Progress, and Done columns.
+
+![Kanban Dashboard](screenshots/dashboard.png)
+
+**Task Creation Modal**
+Modal used to create a new task, with fields for title, description, and priority.
+
+![Task Creation Modal](screenshots/create-task.png)
 
 ## Features
 
-### Authentication & Authorization
+**Authentication & Authorization**
 - User signup and login
 - JWT-based authentication
 - Token persistence using localStorage
-- Protected routes using a route guard
+- Protected routes via a route guard
 - Automatic session restoration on reload
 
-### Task Management
-- Kanban board with three statuses:
-  - To Do
-  - In Progress
-  - Done
+**Task Management**
+- Kanban board with three statuses: To Do, In Progress, Done
 - Drag-and-drop task movement
-- Task priorities:
-  - Low
-  - Medium
-  - High
+- Task priorities: Low, Medium, High
 - Task creation modal with validation
 - Immediate UI updates after API responses
 
-### UI & UX
+**UI & UX**
 - Responsive layout
 - Clean, modern design using Tailwind CSS
 - Loading and error states
-- Accessible and reusable components
+- Accessible, reusable components
 
 ## Tech Stack
 
-### Frontend
+**Frontend**
 - React 18
 - TypeScript
 - Vite
@@ -72,7 +84,7 @@ The project is intentionally structured to resemble real production applications
 - Tailwind CSS
 - Lucide React (icons)
 
-### Tooling & Quality
+**Tooling & Quality**
 - ESLint (TypeScript + React rules)
 - Strict TypeScript configuration
 - Environment-based configuration via `import.meta.env`
@@ -97,41 +109,29 @@ Backend REST API
 - UI is decoupled from business logic
 - API calls are centralized
 - Authentication state is globally accessible
-- Easier testing, debugging, and scaling
+- Easier to test, debug, and scale
 
 ## Authentication Flow
-
-1. User submits login or signup form
+1. User submits the login or signup form
 2. Frontend sends credentials to the backend:
    - `POST /api/auth/login`
    - `POST /api/auth/signup`
-3. Backend returns:
-   - JWT token
-   - User object
-4. Frontend:
-   - Stores the token in localStorage
-   - Stores user metadata
-   - Updates global authentication context
+3. Backend returns a JWT token and user object
+4. Frontend stores the token and user metadata, and updates global authentication context
 5. Protected routes check authentication state before rendering
 
 ## Task Management Flow
-
 1. User accesses the dashboard
-2. Frontend fetches tasks: `GET /api/tasks`
-3Tommy. Tasks are grouped by status:
-   - todo
-   - in_progress
-   - done
-4. User actions trigger:
+2. Frontend fetches tasks: `GET /api/tasks`, grouped by status (`todo`, `in_progress`, `done`)
+3. User actions trigger:
    - `POST /api/tasks`
    - `PUT /api/tasks/:id`
    - `DELETE /api/tasks/:id`
-5. UI updates immediately after successful API responses
+4. UI updates immediately after successful API responses
 
 All task-related API calls go through a single abstraction layer.
 
 ## Project Structure
-
 ```
 .
 ├── src
@@ -145,52 +145,47 @@ All task-related API calls go through a single abstraction layer.
 │   └── index.css      # Tailwind base styles
 │
 ├── index.html         # Root HTML file (Vite entry)
-├── .env.example       # Environment variable template
+├── .env.example        # Environment variable template
 ├── vite.config.ts
 ├── tailwind.config.js
 ├── eslint.config.js
 └── package.json
 ```
-
-**Note:** This project does not use a `public/` folder. Vite serves assets directly from `index.html` and the build output.
+> Note: This project does not use a `public/` folder — Vite serves assets directly from `index.html` and the build output.
 
 ## Environment Variables
-
-Environment variables are managed using Vite’s `import.meta.env` system.
+Environment variables are managed using Vite's `import.meta.env` system.
 
 **.env.example**
 ```
 VITE_API_URL=http://localhost:5000/api
 ```
 
-**Important Notes**
+**Notes**
 - Variables must start with `VITE_`
 - `.env` files should never be committed
 - Different environments (dev, staging, prod) should use different values
 
 ## Local Development Setup
 
-### Prerequisites
+**Prerequisites**
 - Node.js 18+
 - npm (or yarn / pnpm)
 - Backend API running locally or remotely
 
-### Install Dependencies
-```bash
+**Install dependencies**
+```
 npm install
 ```
 
-### Start Development Server
-```bash
+**Start development server**
+```
 npm run dev
 ```
-
-The application will be available at: http://localhost:5173
+The application will be available at `http://localhost:5173`
 
 ## API Communication
-
-All backend communication is handled in:  
-`src/services/api.ts`
+All backend communication is handled in `src/services/api.ts`.
 
 **Why this approach?**
 - Centralized API logic
@@ -198,11 +193,9 @@ All backend communication is handled in:
 - Consistent error handling
 - Easier refactoring or mocking
 
-Each request automatically includes:  
-`Authorization: Bearer <JWT_TOKEN>`
+Each request automatically includes: `Authorization: Bearer <JWT_TOKEN>`
 
 ## Security Considerations
-
 - JWT stored in localStorage
 - Authorization headers added automatically
 - Protected routes prevent unauthorized access
@@ -212,15 +205,14 @@ For higher-security environments, HttpOnly cookies and refresh-token rotation ar
 
 ## Build & Production
 
-### Create Production Build
-```bash
+**Create production build**
+```
 npm run build
 ```
+Outputs static assets to `dist/`
 
-This outputs static assets to: `dist/`
-
-### Preview Production Build Locally
-```bash
+**Preview production build locally**
+```
 npm run preview
 ```
 
@@ -232,28 +224,19 @@ The build output is compatible with:
 - Vercel (static mode)
 
 ## Linting & Type Safety
-
-### Run ESLint
-```bash
-npm run lint
 ```
-
-### Run Type Checking
-```bash
+npm run lint
 npm run typecheck
 ```
-
 TypeScript is configured in strict mode to catch issues early.
 
 ## Assumptions
-
 - Backend implements JWT authentication correctly
 - Backend supports CORS
 - API follows REST conventions
 - Users must be authenticated before accessing `/dashboard`
 
 ## Future Improvements
-
 - Role-Based Access Control (RBAC)
 - Task assignment to users
 - Real-time updates using WebSockets or SSE
@@ -264,3 +247,21 @@ TypeScript is configured in strict mode to catch issues early.
 - Dockerized frontend build
 - CI/CD pipeline integration
 
+## Deployment & Infrastructure
+This application is manually deployed on an AWS EC2 (Ubuntu) instance. Rather than relying on a fully automated pipeline, this setup was chosen deliberately to demonstrate hands-on web server and infrastructure management.
+
+- **Web Server:** Nginx
+- **Hosting:** AWS EC2
+- **Infrastructure as Code:** The Nginx server block configuration is preserved in the `/nginx_config` directory of this repository for reproducibility.
+
+## Networking & SSL Status
+The project is architected for secure production traffic.
+
+- **Port Configuration:** The instance listens on Port 80 (HTTP) and is prepared for Port 443 (HTTPS).
+- **SSL/TLS:** The Nginx configuration is ready for Let's Encrypt via Certbot.
+- **Current Status:** SSL activation is pending a DNS record migration to point the domain directly at the EC2 instance. This project serves as a "production-ready" proof of concept currently operating over HTTP.
+
+---
+
+**Anthony Chidi**
+DevOps Engineer | Cloud Engineer | Cloud Deployment
