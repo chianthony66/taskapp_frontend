@@ -361,5 +361,8 @@ server management and cloud infrastructure.
 
 ---
 
-*Author: Anthony Chidi*
+## Author
+
+**Anthony Chidi**
+
 *DevOps Engineer | Cloud Engineer | Cloud Deployment*
